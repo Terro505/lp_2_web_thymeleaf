@@ -1,0 +1,11 @@
+.main-footer {
+  background: #111827;
+  color: #F8FAFC;
+  padding: 2rem 5%;
+  margin-top: 4rem;
+}
+
+.footer-container {
+  text-align: center;
+  font-size: 0.9rem;
+}

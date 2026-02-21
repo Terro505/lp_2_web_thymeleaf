@@ -1,0 +1,31 @@
+:root {
+
+	/* Colores principales */
+	--azul-principal: #1E40AF;
+	--azul-secundario: #3B82F6;
+	--azul-suave: #60A5FA;
+	--fondo-azul-claro: #DBEAFE;
+	--fondo-general: #F8FAFC;
+	--texto-principal: #111827;
+
+	/* Neutros*/
+	--white: #FFFFFF;
+	--gray-light: #E5E7EB;
+	--gray-medium: #9CA3AF;
+
+	/* UI */
+	--radius: 12px;
+	--shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+	background-color: var(--fondo-general);
+	color: var(--texto-principal);
+}

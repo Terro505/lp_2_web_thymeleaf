@@ -1,0 +1,256 @@
+@import url("../variables.css");
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+main {
+	width: 1200px;
+	margin: 2rem auto;
+}
+
+/* =========================
+   CATEGORIA BAR
+========================= */
+
+.categoria-bar {
+	display: flex;
+	gap: 1rem;
+	overflow-x: auto;
+	padding-bottom: 1rem;
+	margin-bottom: 2rem;
+}
+
+.cat-item a {
+	text-decoration: none;
+	color: var(--texto-principal);
+	background-color: white;
+	padding: 0.8rem 1.2rem;
+	border-radius: 12px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-width: 110px;
+	transition: 0.2s ease;
+	border: 1px solid #eee;
+}
+
+.cat-item a:hover {
+	background-color: var(--fondo-azul-claro);
+	border-color: var(--azul-suave);
+}
+
+.cat-item-text {
+	font-size: 0.85rem;
+	margin-top: 0.5rem;
+}
+
+/* =========================
+   BANNER
+========================= */
+
+.categoria-banner {
+	background: linear-gradient(135deg, var(--azul-principal), var(--azul-secundario));
+	color: white;
+	padding: 3rem 2rem;
+	border-radius: 16px;
+	margin-bottom: 3rem;
+}
+
+.categoria-banner h1 {
+	font-size: 2rem;
+	margin-bottom: 0.5rem;
+}
+
+.categoria-banner p {
+	opacity: 0.9;
+}
+
+/* =========================
+   ULTIMOS AGREGADOS
+========================= */
+
+/* CONTENEDOR GENERAL */
+.ultimos-section {
+  margin: 3rem 0;
+}
+
+/* HEADER (titulo + flechas) */
+.ultimos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+/* FLECHAS */
+.ultimos-navigation {
+  display: flex;
+  gap: 10px;
+}
+
+.ultimos-prev,
+.ultimos-next {
+  width: 35px;
+  height: 35px;
+  background: #DBEAFE;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s;
+}
+
+.ultimos-prev::after,
+.ultimos-next::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #1E40AF;
+  border-right: 2px solid #1E40AF;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.ultimos-prev::after {
+  transform: translate(-50%, -50%) rotate(-135deg);
+}
+
+.ultimos-prev:hover,
+.ultimos-next:hover {
+  background: #3B82F6;
+}
+
+.ultimos-prev:hover::after,
+.ultimos-next:hover::after {
+  border-color: white;
+}
+
+/* SWIPER */
+.ultimos-swiper {
+  width: 100%;
+  padding-bottom: 10px;
+}
+
+/* CARD HORIZONTAL */
+.horizontal-card {
+  display: flex !important;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  border-radius: 14px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: 0.3s;
+  height: 100px;
+  transition: 0.2s ease;
+}
+
+.horizontal-card:hover {
+  transform: translateY(-4px);
+}
+
+/* IMAGEN */
+.horizontal-card-image {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.horizontal-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* TEXTO */
+.card-info h6 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* =========================
+   CATALOGO PRINCIPAL
+========================= */
+
+.catalogo-container {
+	display: grid;
+	grid-template-columns: 250px 1fr;
+	gap: 2rem;
+}
+
+/* FILTROS */
+
+.filtros {
+	background: white;
+	padding: 1.5rem;
+	border-radius: 14px;
+	height: fit-content;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.filtros h3 {
+	margin-bottom: 1rem;
+}
+
+.filtros p {
+	margin-bottom: 0.7rem;
+	cursor: pointer;
+	font-size: 0.9rem;
+}
+
+.filtros p:hover {
+	color: var(--azul-principal);
+}
+
+/* PRODUCTOS */
+
+.productos-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 1.5rem;
+}
+
+.product-card {
+	background: white;
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+	transition: 0.25s ease;
+	display: flex;
+	flex-direction: column;
+}
+
+.product-card:hover {
+	transform: translateY(-4px);
+}
+
+.card-image {
+	height: 180px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: white;
+}
+
+.card-image img {
+	max-height: 150px;
+	max-width: 90%;
+	object-fit: contain;
+}
+
+.card-body {
+	padding: 1rem;
+}
+
+.card-body h3 {
+	font-size: 1rem;
+	margin-bottom: 0.5rem;
+}
+
+.card-body p {
+	font-weight: bold;
+	color: var(--azul-principal);
+}

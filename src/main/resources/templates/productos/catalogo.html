@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Catálogo</title>
+	<link rel="stylesheet" th:href="@{/css/pages/catalogo.css}">
+	<link rel="stylesheet" th:href="@{/css/navbar.css}">
+	<link rel="stylesheet" th:href="@{/css/footer.css}">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+</head>
+
+<body>
+	<header>
+		<nav class="main-nav">
+			<div class="nav-container">
+
+				<!-- LOGO -->
+				<div class="nav-logo">
+					<a href="/">TechNova</a>
+				</div>
+
+				<!-- BUSCADOR -->
+				<div class="nav-search">
+					<input type="text" placeholder="Buscar productos...">
+				</div>
+
+				<!-- ICONOS -->
+				<div class="nav-icons">
+					<a href="/login"><i class="fa-regular fa-user"></i></a>
+					<a href="/carrito"><i class="fa-solid fa-cart-shopping"></i></a>
+				</div>
+
+			</div>
+		</nav>
+	</header>
+	<main>
+		<!--CATEGORIA BAR-->
+		<div class="categoria-bar">
+			<div th:each="cat : ${categorias}" class="cat-item">
+				<a th:href="@{/productos/catalogo/{id}(id=${cat.id})}">
+					<div><i></i></div>
+					<p th:text="${cat.nombre}" class="cat-item-text"></p>
+				</a>
+			</div>
+		</div>
+
+		<!--BANNER-->
+		<div class="categoria-banner">
+			<h1 th:text="${categoria.nombre}"></h1>
+			<p th:text="${categoria.descripcion}"></p>
+		</div>
+
+		<!--ULTIMOS-->
+		<section class="ultimos-section">
+			<div class="ultimos-header">
+				<h2>Últimos agregados</h2>
+
+				<div class="ultimos-navigation">
+					<div class="ultimos-prev"></div>
+					<div class="ultimos-next"></div>
+				</div>
+			</div>
+
+			<div class="swiper ultimos-swiper">
+				<div class="swiper-wrapper">
+					<div th:each="producto : ${ultimos}" class="horizontal-card swiper-slide">
+						<div class="horizontal-card-image">
+							<img th:src="${producto.imagenUrl}">
+						</div>
+						<div class="card-info">
+							<h6 th:text="${producto.nombre}"></h6>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!--CONTENIDO PRINCIPAL-->
+		<section class="catalogo-container">
+
+			<!--FILTROS-->
+			<aside class="filtros">
+				<h3>Filtrar</h3>
+				<p>Precio</p>
+				<p>Marca</p>
+				<p>Stock</p>
+			</aside>
+
+			<!--PRODUCTOS-->
+			<section class="productos-grid">
+				<div th:each="producto : ${productos}" class="product-card">
+					<div class="card-image">
+						<img th:src="${producto.imagenUrl}">
+					</div>
+					<div class="card-body">
+						<h3 th:text="${producto.nombre}"></h3>
+						<p th:text="'S/ ' + ${producto.precio}"></p>
+					</div>
+				</div>
+			</section>
+
+		</section>
+	</main>
+	<footer class="main-footer">
+		<div class="footer-container">
+			<p>© 2026 TechNova. Todos los derechos reservados.</p>
+		</div>
+	</footer>
+	<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+	<script>
+		const swiper = new Swiper('.ultimos-swiper', {
+			
+			autoplay: {
+				delay: 2000,
+				disableOnInteraction: false,
+			},
+			
+			slidesPerView: 4,
+			spaceBetween: 20,
+			loop: true,
+
+			navigation: {
+				nextEl: '.ultimos-next',
+				prevEl: '.ultimos-prev',
+			},
+
+			breakpoints: {
+				0: {slidesPerView: 1},
+				640: {slidesPerView: 2},
+				1024: {slidesPerView: 4}
+			}
+
+		});
+	</script>
+</body>
+
+</html>
